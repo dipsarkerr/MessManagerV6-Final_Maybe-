@@ -1,0 +1,14 @@
+{
+  "name": "messmate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MessMate - mess management system (MERN)",
+  "scripts": {
+    "install:all": "npm install --prefix messmate-server && npm install --prefix messmate-client",
+    "dev": "concurrently -n server,client -c green,blue \"npm run dev --prefix messmate-server\" \"npm run dev --prefix messmate-client\"",
+    "seed": "npm run seed --prefix messmate-server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,71 @@
+/* index.css
+   Tailwind + daisyUI, the fonts, and a few shared classes (cards, tables, forms). */
+
+/* ---------- Fonts (saved in public/fonts, they work without internet) ----------
+   DM Sans is the main font. Hind Siliguri has the Taka sign. */
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-bengali-400.woff2") format("woff2");
+  unicode-range: U+0964-0965, U+0980-09FE;
+}
+@font-face {
+  font-family: "Hind Siliguri";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/hind-siliguri-bengali-700.woff2") format("woff2");
+  unicode-range: U+0964-0965, U+0980-09FE;
+}
+
+@tailwind base;
+@tailwind components;
+
+/* ---------- Page ---------- */
+html { scroll-padding-top: 90px; scroll-behavior: smooth; }
+html[data-theme] { @apply bg-page; }
+body { @apply bg-page text-sm text-base-content; font-feature-settings: "tnum"; }
+h1 { @apply text-2xl font-semibold tracking-tight md:text-[28px]; }
+h2 { @apply text-base font-semibold text-dark; }
+h3 { @apply text-[15px] font-semibold; }
+
+/* ---------- Buttons (daisyUI buttons in the MessMate size) ---------- */
+.btn { @apply h-9 min-h-0 px-4 text-sm font-medium shadow-none; }
+.btn-sm { @apply h-8 px-3 text-[13px]; }
+.btn-line { @apply border-primary bg-white text-dark hover:border-primary hover:bg-mint; }
+.btn-mint { @apply border-primary/20 bg-mint text-dark hover:border-primary/20 hover:bg-[#cfe8d5]; }
+.icon-btn { @apply inline-grid h-8 w-8 place-items-center rounded-md text-muted hover:bg-error/10 hover:text-error; }
+
+/* ---------- Cards ---------- */
+.panel { @apply min-w-0 rounded-box border border-line bg-white p-4; }
+
+/* ---------- Forms ---------- */
+.field { @apply mb-3 block; }
+.field-label { @apply mb-1 block font-medium; }
+.control { @apply w-full min-w-0 rounded-md border border-[#dcdbd6] bg-white px-2.5 py-1.5 text-sm; }
+.control:focus-visible { @apply outline outline-2 outline-primary; }
+.control:read-only:not(select) { @apply bg-sand; }
+select.control { @apply cursor-pointer; }
+.hint { @apply text-[13px] text-muted; }
+
+/* ---------- Tables: bordered, mint header, white rows ---------- */
+.table-wrap { @apply overflow-x-auto; }
+.data-table { @apply w-full border-collapse bg-white; }
+.data-table th, .data-table td { @apply border border-line px-2.5 py-2 text-left align-middle; }
+.data-table thead th { @apply whitespace-nowrap bg-mint font-semibold text-dark; }
+.data-table tfoot td { @apply font-semibold; }
+.data-table .num { @apply whitespace-nowrap text-right; }
+.data-table .center { @apply text-center; }
+.empty, .data-table td.empty { @apply p-4 text-center text-muted; }
+
+/* ---------- Balance colours ---------- */
+.due { @apply font-semibold text-error; }
+.credit { @apply font-semibold text-primary; }
+
+@tailwind utilities;
