@@ -42,11 +42,21 @@ function checkAmount(value) {
   return amount;
 }
 
+// ---------- Password rules (the client has the same rules in utils/validate.js) ----------
+
+// Returns the first broken rule, or "" when the password is fine
+function passwordProblem(value) {
+  if (typeof value !== "string" || value.length < 8) return "Password must be at least 8 characters.";
+  if (value.length > 72) return "Password must be at most 72 characters."; // bcrypt uses only 72
+  if (!/[A-Za-z]/.test(value)) return "Password must contain at least one letter.";
+  if (!/[0-9]/.test(value)) return "Password must contain at least one number.";
+  return "";
+}
+
 function checkPassword(value) {
-  if (typeof value !== "string" || value.length < 6) {
-    throw httpError(400, "Password must be at least 6 characters.");
-  }
+  const problem = passwordProblem(value);
+  if (problem) throw httpError(400, problem);
   return value;
 }
 
-module.exports = { text, isEmail, isMonth, isDate, checkMonth, checkDate, checkAmount, checkPassword };
+module.exports = { text, isEmail, isMonth, isDate, checkMonth, checkDate, checkAmount, checkPassword, passwordProblem };

@@ -5,7 +5,7 @@ const bcrypt = require("bcryptjs");
 const { User, Membership, JoinRequest, Meal, Deposit } = require("../models");
 const httpError = require("../utils/httpError");
 const randomCode = require("../utils/randomCode");
-const { text, isEmail, checkMonth } = require("../utils/validate");
+const { text, isEmail, checkMonth, passwordProblem } = require("../utils/validate");
 const { findMember } = require("../services/memberService");
 const { calculateMonth, inMonth, getMealUnits } = require("../services/monthCalc");
 const { notifyUser } = require("../services/notify");
@@ -56,7 +56,8 @@ async function addMember(req, res) {
     throw httpError(409, "This person is already a member of this mess.");
   }
   if (!user) {
-    temporaryPassword = randomCode();
+    // The temporary password follows the password rules too
+    do temporaryPassword = randomCode(); while (passwordProblem(temporaryPassword));
     user = await User.create({
       name, email, phone,
       bloodGroup: text(req.body.bloodGroup),

@@ -6,14 +6,15 @@ import { Link, useLocation } from "react-router-dom";
 import FormField from "../../components/FormField";
 import useAuth from "../../hooks/useAuth";
 import useForm from "../../hooks/useForm";
-import { isEmail } from "../../utils/validate";
+import PasswordRules from "../../components/PasswordRules";
+import { isEmail, passwordProblem } from "../../utils/validate";
 import AuthCard from "./AuthCard";
 
 // Returns the first problem in the form, or ""
 function findProblem({ name, email, password, confirm }) {
   if (!name.trim() || !email.trim() || !password || !confirm) return "Fill in all fields.";
   if (!isEmail(email)) return "Enter a valid email address.";
-  if (password.length < 6) return "Password must be at least 6 characters.";
+  if (passwordProblem(password)) return passwordProblem(password);
   if (password !== confirm) return "The passwords do not match.";
   return "";
 }
@@ -44,6 +45,7 @@ const Register = () => {
         <FormField label="Full name" name="name" autoComplete="name" value={form.name} onChange={handleChange} />
         <FormField label="Email address" name="email" type="email" autoComplete="email" value={form.email} onChange={handleChange} />
         <FormField label="Password" name="password" type="password" autoComplete="new-password" value={form.password} onChange={handleChange} />
+        <PasswordRules password={form.password} />
         <FormField label="Confirm password" name="confirm" type="password" autoComplete="new-password" value={form.confirm} onChange={handleChange} />
         <button className="btn btn-primary mt-3 h-11 w-full" disabled={saving}>
           {saving ? "Creating..." : "Create account"} <FiArrowRight size={16} />

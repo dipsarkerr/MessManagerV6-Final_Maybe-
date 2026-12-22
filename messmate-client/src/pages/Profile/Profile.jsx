@@ -3,9 +3,11 @@
 import { changePassword, updateProfile } from "../../api/authApi";
 import BloodGroupSelect from "../../components/BloodGroupSelect";
 import FormField from "../../components/FormField";
+import PasswordRules from "../../components/PasswordRules";
 import useAuth from "../../hooks/useAuth";
 import useForm from "../../hooks/useForm";
 import { showError, showSuccess } from "../../utils/alerts";
+import { passwordProblem } from "../../utils/validate";
 
 // ---------- My details ----------
 const ProfileForm = () => {
@@ -42,6 +44,8 @@ const PasswordForm = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (!form.currentPassword) return showError("Enter your current password.");
+    if (passwordProblem(form.newPassword)) return showError(passwordProblem(form.newPassword));
     if (form.newPassword !== form.confirm) return showError("The new passwords do not match.");
     try {
       const result = await changePassword(form);
@@ -58,6 +62,7 @@ const PasswordForm = () => {
       <form onSubmit={handleSubmit}>
         <FormField label="Current password" type="password" name="currentPassword" autoComplete="current-password" value={form.currentPassword} onChange={handleChange} />
         <FormField label="New password" type="password" name="newPassword" autoComplete="new-password" value={form.newPassword} onChange={handleChange} />
+        <PasswordRules password={form.newPassword} />
         <FormField label="Confirm new password" type="password" name="confirm" autoComplete="new-password" value={form.confirm} onChange={handleChange} />
         <button className="btn btn-primary">Change Password</button>
       </form>

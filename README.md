@@ -34,6 +34,12 @@ Open http://localhost:5173
 | server | `CLIENT_URL` | Address of the React app (allowed by CORS) |
 | client | `VITE_API_URL` | Address of the API, ending in `/api` |
 
+## Password rules
+
+A new password needs 8 to 72 characters, with at least one letter and one number. The browser
+shows the rules while typing, and the server checks them again (`messmate-server/utils/validate.js`).
+The demo accounts were made by the seed script, so they still sign in with `123456`.
+
 ## Demo logins (password `123456`)
 
 | Who | Email |
