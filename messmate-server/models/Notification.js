@@ -3,7 +3,7 @@
 
 const { Schema, model } = require("mongoose");
 
-const NOTIFICATION_TYPES = ["Poll", "Membership", "Bazar entry", "Deposit"];
+const NOTIFICATION_TYPES = ["Poll", "Membership", "Meal Cost", "Deposit", "Bazar Schedule"];
 
 const notificationSchema = new Schema({
   user: { type: Schema.Types.ObjectId, ref: "User", required: true },

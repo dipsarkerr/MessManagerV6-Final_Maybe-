@@ -4,7 +4,7 @@
 const { JoinRequest, Mess, Membership } = require("../models");
 const httpError = require("../utils/httpError");
 const { text } = require("../utils/validate");
-const { findMember } = require("../services/memberService");
+const { findMember, isMemberElsewhere } = require("../services/memberService");
 const { notifyUser } = require("../services/notify");
 
 // ---------- For the person who wants to join ----------
@@ -26,6 +26,9 @@ async function sendRequest(req, res) {
   if (!mess) throw httpError(404, "Invalid invitation code.");
   if (await findMember(mess._id, req.user._id)) {
     throw httpError(409, "You are already a member of this mess.");
+  }
+  if (await isMemberElsewhere(mess._id, req.user._id)) {
+    throw httpError(409, "You are already a member of another mess. Leave it first to join this one.");
   }
   if (await JoinRequest.exists({ mess: mess._id, user: req.user._id, status: "pending" })) {
     throw httpError(409, "You already have a pending request for this mess.");
@@ -57,6 +60,14 @@ async function getPendingRequests(req, res) {
 async function answerRequest(req, res) {
   const { status } = req.body;
   if (!["approved", "rejected"].includes(status)) throw httpError(400, "Choose approve or reject.");
+
+  // The person may have joined another mess while waiting. The request then stays pending.
+  if (status === "approved") {
+    const waiting = await JoinRequest.findOne({ _id: req.params.requestId, mess: req.mess._id, status: "pending" });
+    if (waiting && (await isMemberElsewhere(req.mess._id, waiting.user))) {
+      throw httpError(409, "This person is already a member of another mess. They must leave it first.");
+    }
+  }
 
   // Only a pending request can be answered, and only once
   const request = await JoinRequest.findOneAndUpdate(

@@ -1,5 +1,5 @@
 // pages/Bazar/Bazar.jsx
-// Bazar & Meal Cost: month totals, filters and the transaction history.
+// Meal Cost page: month totals, filters and the transaction history.
 
 import { useState } from "react";
 import { deleteBazar, getBazar } from "../../api/bazarApi";
@@ -51,10 +51,10 @@ const Bazar = () => {
   };
 
   const handleDelete = async (item) => {
-    if (!(await confirmAction(`Delete this bazar cost of ${formatMoney(item.amount)}?`, "Delete"))) return;
+    if (!(await confirmAction(`Delete this meal cost of ${formatMoney(item.amount)}?`, "Delete"))) return;
     try {
       await deleteBazar(messId, item.id);
-      showSuccess("Bazar cost deleted.");
+      showSuccess("Meal cost deleted.");
     } catch (err) {
       showError(err.message);
     }
@@ -63,13 +63,13 @@ const Bazar = () => {
 
   return (
     <>
-      <PageHead title="Bazar & Meal Cost">
+      <PageHead title="Meal Cost">
         <MonthSelect value={month} onChange={handleMonth} />
         {isManager && <button className="btn btn-primary" onClick={() => setEditing({})}>+ Add Cost</button>}
       </PageHead>
 
       <StatRow>
-        <StatCard label="Total Bazar Cost" value={formatMoney(totalBazar)} />
+        <StatCard label="Total Meal Cost" value={formatMoney(totalBazar)} />
         <StatCard label="Total Meal Units" value={totalUnits} />
         <StatCard label="Meal Rate" value={formatMoney(mealRate)} />
         <StatCard label="Total Deposits" value={formatMoney(totalDeposits)} />
@@ -78,7 +78,7 @@ const Bazar = () => {
       <section className="panel">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2>Transaction History</h2>
-          <strong className="font-semibold">Total bazar in {formatMonth(month)}: {formatMoney(totalBazar)}</strong>
+          <strong className="font-semibold">Total meal cost in {formatMonth(month)}: {formatMoney(totalBazar)}</strong>
         </div>
 
         {/* ---------- Filters ---------- */}
@@ -104,7 +104,7 @@ const Bazar = () => {
               <tr><th>Date</th><th>Purchaser</th><th>Description</th><th>Note</th><th className="num">Amount</th>{isManager && <th>Action</th>}</tr>
             </thead>
             <tbody>
-              {bazar.data.length === 0 && <tr><td colSpan={isManager ? 6 : 5} className="empty">No bazar transactions found.</td></tr>}
+              {bazar.data.length === 0 && <tr><td colSpan={isManager ? 6 : 5} className="empty">No meal costs found.</td></tr>}
               {bazar.data.map((item) => (
                 <tr key={item.id}>
                   <td className="whitespace-nowrap">{formatDate(item.date)}</td>

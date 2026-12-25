@@ -20,10 +20,11 @@ function listMonths(first, last) {
   return months;
 }
 
-const MonthSelect = ({ value, onChange }) => {
+// extraMonths: more months that must be in the list (the bazar schedule has days in the future)
+const MonthSelect = ({ value, onChange, extraMonths = [] }) => {
   const { messId } = useMess();
   const { data } = useFetch(() => getMonths(messId), [messId]);
-  const known = [currentMonth(), value, data?.first, data?.last].filter(Boolean).sort();
+  const known = [currentMonth(), value, data?.first, data?.last, ...extraMonths].filter(Boolean).sort();
   const months = listMonths(known[0], known.at(-1));
 
   return (

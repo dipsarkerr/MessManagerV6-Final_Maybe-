@@ -6,8 +6,9 @@ const { User, Membership, JoinRequest, Meal, Deposit } = require("../models");
 const httpError = require("../utils/httpError");
 const randomCode = require("../utils/randomCode");
 const { text, isEmail, checkMonth, passwordProblem } = require("../utils/validate");
-const { findMember } = require("../services/memberService");
+const { findMember, isMemberElsewhere } = require("../services/memberService");
 const { calculateMonth, inMonth, getMealUnits } = require("../services/monthCalc");
+const { freeComingDays } = require("../services/scheduleService");
 const { notifyUser } = require("../services/notify");
 
 // ---------- Member list ----------
@@ -55,6 +56,9 @@ async function addMember(req, res) {
   if (user && (await findMember(req.mess._id, user._id))) {
     throw httpError(409, "This person is already a member of this mess.");
   }
+  if (user && (await isMemberElsewhere(req.mess._id, user._id))) {
+    throw httpError(409, "This person is already a member of another mess. They must leave it first.");
+  }
   if (!user) {
     // The temporary password follows the password rules too
     do temporaryPassword = randomCode(); while (passwordProblem(temporaryPassword));
@@ -84,6 +88,7 @@ async function removeMember(req, res) {
   if (!membership) throw httpError(404, "Member not found.");
   if (membership.role === "manager") throw httpError(400, "The manager cannot be removed.");
   await membership.deleteOne();
+  await freeComingDays(req.mess._id, membership.user);
   res.json({ message: "Member removed." });
 }
 

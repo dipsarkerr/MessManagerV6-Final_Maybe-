@@ -10,7 +10,7 @@ import useMess from "../../hooks/useMess";
 import { confirmAction, showError, showSuccess } from "../../utils/alerts";
 import { formatDateTime } from "../../utils/format";
 
-const TYPES = ["Poll", "Membership", "Bazar entry", "Deposit"];
+const TYPES = ["Poll", "Membership", "Meal Cost", "Deposit", "Bazar Schedule"];
 
 const Notifications = () => {
   const { refreshUnread } = useMess();

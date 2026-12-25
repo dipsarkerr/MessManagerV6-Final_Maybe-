@@ -13,7 +13,7 @@ const Footer = () => (
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_0.8fr_1.1fr]">
         <div className="max-w-sm">
           <div className="mb-4 text-base-content"><Logo /></div>
-          <p className="mb-4">Meals, bazar, deposits, and monthly accounts, together in one clear place for your mess.</p>
+          <p className="mb-4">Meals, meal costs, deposits, and monthly accounts, together in one clear place for your mess.</p>
           <p className="text-xs font-medium text-primary">Made for shared living in Bangladesh.</p>
         </div>
         <div>

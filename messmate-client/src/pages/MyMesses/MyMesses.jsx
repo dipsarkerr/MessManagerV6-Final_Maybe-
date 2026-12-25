@@ -23,6 +23,9 @@ const MyMesses = () => {
   const messForm = useForm({ name: "", address: "", description: "" });
   const joinForm = useForm({ code: code.toUpperCase() });
 
+  // A person can be a member of only one mess. Messes they manage do not count.
+  const memberMess = messes.data?.find((mess) => mess.role === "member");
+
   // ---------- Create and join ----------
   const handleCreate = async (event) => {
     event.preventDefault();
@@ -103,11 +106,19 @@ const MyMesses = () => {
           {/* ---------- Join a mess ---------- */}
           <section className="panel">
             <h2 className="mb-3 text-center">Join a Mess</h2>
-            <form onSubmit={handleJoin}>
-              <FormField label="Invitation code" name="code" maxLength="8" className="[&_input]:uppercase" value={joinForm.form.code} onChange={joinForm.handleChange} />
-              <button className="btn btn-primary ml-auto flex">Send Join Request</button>
-              <p className="hint mt-2">The manager must approve your request before you can open the mess.</p>
-            </form>
+            {memberMess ? (
+              <p>
+                You are already a member of <b className="font-semibold">{memberMess.name}</b>. To join another mess, first leave it
+                from its <Link to={`/mess/${memberMess.id}/settings`} className="text-primary underline">Settings</Link> page.
+                You can still create your own mess.
+              </p>
+            ) : (
+              <form onSubmit={handleJoin}>
+                <FormField label="Invitation code" name="code" maxLength="8" className="[&_input]:uppercase" value={joinForm.form.code} onChange={joinForm.handleChange} />
+                <button className="btn btn-primary ml-auto flex">Send Join Request</button>
+                <p className="hint mt-2">The manager must approve your request before you can open the mess.</p>
+              </form>
+            )}
 
             <h2 className="mb-3 mt-5">My Join Requests</h2>
             <div className="table-wrap">

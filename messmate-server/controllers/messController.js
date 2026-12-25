@@ -5,8 +5,9 @@ const models = require("../models");
 const httpError = require("../utils/httpError");
 const randomCode = require("../utils/randomCode");
 const { text, checkMonth } = require("../utils/validate");
-const { findMember } = require("../services/memberService");
+const { findMember, isMemberElsewhere } = require("../services/memberService");
 const { calculateMonth } = require("../services/monthCalc");
+const { freeComingDays } = require("../services/scheduleService");
 
 const { Mess, Membership } = models;
 
@@ -70,9 +71,9 @@ async function updateMess(req, res) {
 
 // Deletes the mess and everything that belongs to it
 async function deleteMess(req, res) {
-  const { JoinRequest, Meal, Bazar, Deposit, Adjustment, Poll, Notification } = models;
+  const { JoinRequest, Meal, Bazar, Schedule, Deposit, Adjustment, Poll, Notification } = models;
   const filter = { mess: req.mess._id };
-  const collections = [JoinRequest, Meal, Bazar, Deposit, Adjustment, Poll, Notification, Membership];
+  const collections = [JoinRequest, Meal, Bazar, Schedule, Deposit, Adjustment, Poll, Notification, Membership];
   await Promise.all(collections.map((model) => model.deleteMany(filter)));
   await req.mess.deleteOne();
   res.json({ message: "Mess deleted." });
@@ -120,6 +121,11 @@ async function transferOwnership(req, res) {
     throw httpError(400, "Select another member of this mess.");
   }
 
+  // The old manager becomes an ordinary member here, so they cannot be a member of another mess
+  if (await isMemberElsewhere(req.mess._id, req.user._id)) {
+    throw httpError(409, "You are already a member of another mess. Leave it before you transfer this one.");
+  }
+
   // First step down, then promote: the database never allows two managers
   await Membership.updateOne({ _id: req.membership._id }, { role: "member" });
   const promoted = await Membership.updateOne({ _id: newManager._id }, { role: "manager" });
@@ -137,6 +143,7 @@ async function leaveMess(req, res) {
     throw httpError(400, "You are the manager. Transfer ownership or delete the mess first.");
   }
   await req.membership.deleteOne();
+  await freeComingDays(req.mess._id, req.user._id);
   res.json({ message: "You left the mess." });
 }
 

@@ -1,5 +1,5 @@
 // models/Bazar.js
-// One bazar (shopping) cost of a mess.
+// One meal cost (shopping) of a mess. The app shows it as "Meal Cost".
 
 const { Schema, model } = require("mongoose");
 

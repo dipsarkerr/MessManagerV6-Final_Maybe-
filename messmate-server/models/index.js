@@ -8,6 +8,7 @@ module.exports = {
   JoinRequest: require("./JoinRequest"),
   Meal: require("./Meal"),
   Bazar: require("./Bazar"),
+  Schedule: require("./Schedule"),
   Deposit: require("./Deposit"),
   Adjustment: require("./Adjustment"),
   Poll: require("./Poll"),

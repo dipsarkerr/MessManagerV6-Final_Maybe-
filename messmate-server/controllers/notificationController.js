@@ -4,11 +4,19 @@
 const { Notification } = require("../models");
 const httpError = require("../utils/httpError");
 
+// Notifications saved before the rename still say "Bazar", so they are shown with the new name
+function useNewName(value) {
+  return value
+    .replace(/^Bazar entry$/, "Meal Cost")
+    .replace(/^New bazar transaction$/, "New meal cost")
+    .replace(/^Bazar of ৳/, "Meal cost of ৳");
+}
+
 async function getNotifications(req, res) {
   const list = await Notification.find({ user: req.user._id }).sort("-createdAt").populate("mess", "name");
   res.json(
     list.map((item) => ({
-      id: item._id, type: item.type, title: item.title, message: item.message,
+      id: item._id, type: useNewName(item.type), title: useNewName(item.title), message: useNewName(item.message),
       messName: item.mess?.name || "", read: item.read, createdAt: item.createdAt,
     }))
   );

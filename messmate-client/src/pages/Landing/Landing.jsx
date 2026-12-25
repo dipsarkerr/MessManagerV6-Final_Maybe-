@@ -11,24 +11,24 @@ import { Link, useLocation } from "react-router-dom";
 const FEATURES = [
   [FiUsers, "Members", "Invite by code. The manager approves each request."],
   [FiCoffee, "Meal Management", "Record full, half and guest meals every day."],
-  [FiShoppingBag, "Bazar", "Every bazar transaction is visible to all members."],
+  [FiShoppingBag, "Meal Cost", "Every meal cost is visible to all members."],
   [FiCreditCard, "Deposits", "Cash, bKash, Nagad or Bank deposits per member."],
-  [FiFileText, "Meal Cost", "Meal rate, cost and balance are calculated automatically."],
+  [FiFileText, "Meal Rate & Balance", "Meal rate, each member's cost and balance are calculated automatically."],
   [FiBarChart2, "Weekend Poll", "Vote for the weekend special meal."],
 ];
 const STEPS = [
   ["Create your account", "Register with your name, email and a password."],
   ["Create or join a mess", "Start a new mess, or join one with an invitation code."],
-  ["Record the daily numbers", "The manager adds meals, bazar and deposits as they happen."],
+  ["Record the daily numbers", "The manager adds meals, meal costs and deposits as they happen."],
   ["See your balance", "MessMate works out the meal rate, each member's cost and balance."],
 ];
 const QUESTIONS = [
   ["Is MessMate free to use?", "Yes. It is a student project with no paid features."],
   ["Which dates does a month cover?", "A month runs from the 1st to its last day. Older months stay available in the month selector."],
-  ["Can a wrong entry be fixed?", "Yes. The manager can edit any meal, bazar or deposit record. Meal cost updates automatically."],
+  ["Can a wrong entry be fixed?", "Yes. The manager can edit any meal, meal cost or deposit record. The meal rate updates automatically."],
   ["What if someone leaves mid-month?", "The manager removes them. Their meals and deposits for that month still count in the meal cost."],
-  ["Who can add meals, bazar and deposits?", "Only the mess manager. Members can view records, see their balance and vote in polls."],
-  ["How is the meal rate calculated?", "Total bazar for the month ÷ total meal units. Guest meals are added to the host member."],
+  ["Who can add meals, meal costs and deposits?", "Only the mess manager. Members can view records, see their balance and vote in polls."],
+  ["How is the meal rate calculated?", "Total meal cost for the month ÷ total meal units. Guest meals are added to the host member."],
 ];
 
 const SectionHead = ({ label, title, text }) => (
@@ -55,7 +55,7 @@ const Landing = () => {
           <span className="text-logo">organized.</span>
         </h1>
         <p className="mb-6 mt-4 max-w-xl text-[17px]">
-          Keep your mess accounts in one place: daily meals, bazar, deposits and the monthly meal rate.
+          Keep your mess accounts in one place: daily meals, meal costs, deposits and the monthly meal rate.
         </p>
         <Link to="/register" className="btn btn-primary h-11 px-6">Get started <FiArrowRight size={16} /></Link>
       </section>

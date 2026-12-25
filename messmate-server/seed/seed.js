@@ -92,6 +92,24 @@ function buildRecords(mess, members, manager) {
   return { meals, bazar, deposits };
 }
 
+// ---------- Bazar schedule ----------
+
+// A bazar day every second day, from 8 days ago until 8 days ahead. One old day was missed.
+function buildSchedule(mess, members, manager) {
+  const schedule = [];
+  for (let days = -8; days <= 8; days += 2) {
+    const turn = schedule.length;
+    schedule.push({
+      mess, createdBy: manager,
+      member: members[turn % members.length],
+      date: dateText(daysFromToday(days)),
+      note: turn % 3 === 0 ? "Fish day" : "",
+      done: days < 0 && days !== -4,
+    });
+  }
+  return schedule;
+}
+
 // ---------- Polls and notifications ----------
 
 function buildPolls(mess, members, manager) {
@@ -173,6 +191,7 @@ async function seed() {
   const { meals, bazar, deposits } = buildRecords(mess._id, members, manager);
   await models.Meal.insertMany(meals);
   await models.Bazar.insertMany(bazar);
+  await models.Schedule.insertMany(buildSchedule(mess._id, members, manager));
   await models.Deposit.insertMany(deposits);
   await models.Poll.insertMany(buildPolls(mess._id, members, manager));
   await models.Notification.insertMany(buildNotifications(mess._id, members, manager));

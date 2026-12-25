@@ -30,6 +30,7 @@ router.use("/:messId/members", require("./memberRoutes"));
 router.use("/:messId/requests", require("./requestRoutes"));
 router.use("/:messId/meals", require("./mealRoutes"));
 router.use("/:messId/bazar", require("./bazarRoutes"));
+router.use("/:messId/schedule", require("./scheduleRoutes"));
 router.use("/:messId/deposits", require("./depositRoutes"));
 router.use("/:messId/adjustments", require("./adjustmentRoutes"));
 router.use("/:messId/polls", require("./pollRoutes"));

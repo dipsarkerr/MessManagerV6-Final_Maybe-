@@ -1,7 +1,7 @@
 // Layout/Sidebar.jsx - mess name, mess switcher and the main menu
 
 import {
-  FiBell, FiCheckSquare, FiCoffee, FiCreditCard, FiGrid, FiLogOut, FiSettings, FiShoppingBag, FiUser, FiUsers,
+  FiBell, FiCalendar, FiCheckSquare, FiCoffee, FiCreditCard, FiGrid, FiLogOut, FiSettings, FiShoppingBag, FiUser, FiUsers,
 } from "react-icons/fi";
 import { NavLink, useNavigate } from "react-router-dom";
 import { getMyMesses } from "../api/messApi";
@@ -13,7 +13,8 @@ const MENU = [
   { to: "dashboard", label: "Dashboard", Icon: FiGrid },
   { to: "members", label: "Members", Icon: FiUsers },
   { to: "meals", label: "Meal Management", Icon: FiCoffee },
-  { to: "bazar", label: "Bazar & Meal Cost", Icon: FiShoppingBag },
+  { to: "meal-cost", label: "Meal Cost", Icon: FiShoppingBag },
+  { to: "schedule", label: "Bazar Schedule", Icon: FiCalendar },
   { to: "deposits", label: "Deposits", Icon: FiCreditCard },
   { to: "polls", label: "Weekend Poll", Icon: FiCheckSquare },
   { to: "notifications", label: "Notifications", Icon: FiBell },

@@ -1,5 +1,5 @@
 // controllers/bazarController.js
-// Bazar costs. Everyone can see them, only the manager can change them.
+// Meal costs. Everyone can see them, only the manager can change them.
 
 const { isValidObjectId } = require("mongoose");
 const { Bazar } = require("../models");
@@ -51,26 +51,26 @@ async function addBazar(req, res) {
   await checkRecordUser(req.mess._id, form.purchaser);
   await Bazar.create({ ...form, mess: req.mess._id, createdBy: req.user._id });
   await notifyAllMembers(req.mess._id, {
-    type: "Bazar entry",
-    title: "New bazar transaction",
-    message: `Bazar of ৳${form.amount.toLocaleString("en-BD")} was added for ${form.date}.`,
+    type: "Meal Cost",
+    title: "New meal cost",
+    message: `Meal cost of ৳${form.amount.toLocaleString("en-BD")} was added for ${form.date}.`,
   });
-  res.status(201).json({ message: "Bazar cost added." });
+  res.status(201).json({ message: "Meal cost added." });
 }
 
 async function updateBazar(req, res) {
   const item = await Bazar.findOne({ _id: req.params.id, mess: req.mess._id });
-  if (!item) throw httpError(404, "Bazar cost not found.");
+  if (!item) throw httpError(404, "Meal cost not found.");
   const form = readForm(req.body);
   await checkRecordUser(req.mess._id, form.purchaser, item.purchaser);
   await item.set(form).save();
-  res.json({ message: "Bazar cost updated." });
+  res.json({ message: "Meal cost updated." });
 }
 
 async function deleteBazar(req, res) {
   const item = await Bazar.findOneAndDelete({ _id: req.params.id, mess: req.mess._id });
-  if (!item) throw httpError(404, "Bazar cost not found.");
-  res.json({ message: "Bazar cost deleted." });
+  if (!item) throw httpError(404, "Meal cost not found.");
+  res.json({ message: "Meal cost deleted." });
 }
 
 module.exports = { getBazar, addBazar, updateBazar, deleteBazar };

@@ -1,4 +1,4 @@
-// pages/Bazar/BazarModal.jsx - add or edit a bazar cost (manager)
+// pages/Bazar/BazarModal.jsx - add or edit a meal cost (manager)
 
 import { useState } from "react";
 import { addBazar, updateBazar } from "../../api/bazarApi";
@@ -43,7 +43,7 @@ const BazarModal = ({ item, people, onClose, onSaved }) => {
   };
 
   return (
-    <Modal title={isEdit ? "Edit Bazar Cost" : "Add Bazar Cost"} onClose={onClose}>
+    <Modal title={isEdit ? "Edit Meal Cost" : "Add Meal Cost"} onClose={onClose}>
       <form onSubmit={handleSubmit}>
         <MemberSelect label="Purchaser" name="purchaser" people={options} currentId={item.purchaserId} value={form.purchaser} onChange={handleChange} />
         <FormField label="Date" type="date" name="date" required value={form.date} onChange={handleChange} />

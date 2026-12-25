@@ -15,6 +15,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import Members from "../pages/Members/Members";
 import Meals from "../pages/Meals/Meals";
 import Bazar from "../pages/Bazar/Bazar";
+import Schedule from "../pages/Schedule/Schedule";
 import Deposits from "../pages/Deposits/Deposits";
 import Polls from "../pages/Polls/Polls";
 import Notifications from "../pages/Notifications/Notifications";
@@ -48,7 +49,8 @@ export const router = createBrowserRouter([
       { path: "dashboard", element: <Dashboard /> },
       { path: "members", element: <Members /> },
       { path: "meals", element: <Meals /> },
-      { path: "bazar", element: <Bazar /> },
+      { path: "meal-cost", element: <Bazar /> },
+      { path: "schedule", element: <Schedule /> },
       { path: "deposits", element: <Deposits /> },
       { path: "polls", element: <Polls /> },
       { path: "notifications", element: <Notifications /> },
